@@ -5,12 +5,14 @@ import { useState } from 'react';
 import LPPositionManager from './LPPositionManager';
 import AnalyticsDashboard from './AnalyticsDashboard';
 import RebalancingTools from './RebalancingTools';
+import AdvancedTradingFeatures from './AdvancedTradingFeatures';
+import SocialAIFeatures from './SocialAIFeatures';
 
 interface DashboardProps {}
 
 export default function Dashboard({}: DashboardProps) {
   const { connected, publicKey } = useWallet();
-  const [activeTab, setActiveTab] = useState<'positions' | 'analytics' | 'rebalance'>('positions');
+  const [activeTab, setActiveTab] = useState<'positions' | 'analytics' | 'rebalance' | 'trading' | 'social'>('positions');
 
   if (!connected) {
     return (
@@ -42,6 +44,8 @@ export default function Dashboard({}: DashboardProps) {
               { key: 'positions', label: 'LP Positions', icon: '💰' },
               { key: 'analytics', label: 'Analytics', icon: '📊' },
               { key: 'rebalance', label: 'Rebalancing', icon: '⚖️' },
+              { key: 'trading', label: 'Advanced Trading', icon: '🚀' },
+              { key: 'social', label: 'Social & AI', icon: '🤝' },
             ].map((tab) => (
               <button
                 key={tab.key}
@@ -65,6 +69,8 @@ export default function Dashboard({}: DashboardProps) {
         {activeTab === 'positions' && <LPPositionManager />}
         {activeTab === 'analytics' && <AnalyticsDashboard />}
         {activeTab === 'rebalance' && <RebalancingTools />}
+        {activeTab === 'trading' && <AdvancedTradingFeatures />}
+        {activeTab === 'social' && <SocialAIFeatures />}
       </div>
     </div>
   );
